@@ -24,11 +24,10 @@ Image1->Canvas->FillRect(rect);
 void __fastcall TForm1::StartBarChange(TObject *Sender)
 {
 TLabel *Labels[] = { Label7,Label8,Label9,Label10,Label11,Label12 };
-TLabel *label = new TLabel(this);
 TScrollBar *scrollbar = dynamic_cast<TScrollBar*>(Sender);
-int index = scrollbar->Tag;
-label = Labels[index];
-label->Caption = IntToStr(scrollbar->Position);
+if (!scrollbar || scrollbar->Tag < 0 || scrollbar->Tag >= 6)
+    return;
+Labels[scrollbar->Tag]->Caption = IntToStr(scrollbar->Position);
 
 TRect rect = Rect(0,0,Image1->Width,Image1->Height);
 Image1->Canvas->FillRect(rect);
